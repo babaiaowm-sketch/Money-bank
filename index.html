@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MONEY BANK | 365 Days Challenge</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f7fa;
+    color:#222;
+}
+
+/* LOGIN */
+
+.login-screen{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:linear-gradient(135deg,#e9f8ef,#ffffff,#fff6df);
+    position:relative;
+    overflow:hidden;
+}
+
+.money-bg{
+    position:absolute;
+    font-size:90px;
+    opacity:.07;
+    animation:float 6s infinite ease-in-out;
+}
+
+.money-bg.one{top:10%;left:8%}
+.money-bg.two{bottom:12%;right:8%}
+.money-bg.three{top:40%;right:12%}
+
+@keyframes float{
+    50%{transform:translateY(-25px) rotate(12deg)}
+}
+
+.login-card{
+    width:100%;
+    max-width:390px;
+    padding:35px 25px;
+    background:white;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 50px #00000012;
+    position:relative;
+    z-index:2;
+}
+
+.bank-logo{
+    width:75px;
+    height:75px;
+    border-radius:22px;
+    background:#e8f8ee;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:38px;
+    margin:0 auto 18px;
+}
+
+.login-card h1{
+    font-size:27px;
+    letter-spacing:1px;
+}
+
+.login-card p{
+    color:#888;
+    font-size:13px;
+    margin:10px 0 25px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    margin-bottom:13px;
+    outline:none;
+    font-size:15px;
+}
+
+input:focus{
+    border-color:#20a56c;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+    font-weight:bold;
+}
+
+.login-btn{
+    width:100%;
+    padding:15px;
+    background:#159b63;
+    color:white;
+    border-radius:12px;
+    font-size:16px;
+}
+
+.error{
+    color:#e53935;
+    font-size:13px;
+    margin-top:12px;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+    display:none;
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.logout{
+    padding:10px 17px;
+    background:#fff0f0;
+    color:#e53935;
+    border-radius:9px;
+}
+
+.welcome{
+    background:linear-gradient(120deg,#126b4a,#20aa72);
+    color:white;
+    padding:27px;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+
+.welcome h2{
+    font-size:25px;
+}
+
+.welcome p{
+    margin-top:10px;
+    opacity:.85;
+    font-size:13px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:13px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    padding:20px 14px;
+    border-radius:15px;
+    box-shadow:0 3px 15px #00000007;
+}
+
+.card p{
+    color:#888;
+    font-size:12px;
+}
+
+.card h2{
+    margin-top:10px;
+    color:#159b63;
+    font-size:23px;
+}
+
+.progress-card{
+    background:white;
+    padding:20px;
+    border-radius:16px;
+    margin-bottom:22px;
+}
+
+.progress-bar{
+    height:12px;
+    background:#eee;
+    border-radius:20px;
+    overflow:hidden;
+    margin:15px 0 10px;
+}
+
+.progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#159b63,#8be4ad);
+    transition:.3s;
+}
+
+.section-heading{
+    font-size:19px;
+    margin:25px 0 15px;
+}
+
+.days-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:9px;
+}
+
+.day{
+    position:relative;
+    aspect-ratio:1/1;
+    background:white;
+    border:1px solid #e8e8e8;
+    border-radius:11px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:.2s;
+    overflow:hidden;
+}
+
+.day:active{
+    transform:scale(.94);
+}
+
+.day small{
+    font-size:10px;
+    color:#999;
+}
+
+.day strong{
+    font-size:16px;
+    margin-top:5px;
+}
+
+.day.done{
+    background:#e9f9f0;
+    border:1px solid #159b63;
+}
+
+.day .cross{
+    display:none;
+    position:absolute;
+    font-size:35px;
+}
+
+.day.done .cross{
+    display:block;
+}
+
+.legend{
+    font-size:12px;
+    color:#888;
+    margin-bottom:15px;
+}
+
+/* HISTORY */
+
+.history-box{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    margin-top:25px;
+}
+
+.history-item{
+    padding:13px 0;
+    border-bottom:1px solid #eee;
+    font-size:13px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.history-item:last-child{
+    border:0;
+}
+
+.history-item small{
+    color:#999;
+    display:block;
+    margin-top:5px;
+}
+
+.history-amount{
+    color:#159b63;
+    font-weight:bold;
+}
+
+.no-history{
+    color:#999;
+    text-align:center;
+    padding:20px;
+    font-size:13px;
+}
+
+.actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.action-btn{
+    padding:13px 17px;
+    border-radius:10px;
+    background:#eaf8f0;
+    color:#159b63;
+}
+
+.reset-btn{
+    background:#fff0f0;
+    color:#e53935;
+}
+
+footer{
+    text-align:center;
+    padding:30px 10px;
+    color:#aaa;
+    font-size:12px;
+}
+
+@media(max-width:400px){
+    .days-grid{
+        grid-template-columns:repeat(4,1fr);
+    }
+
+    .dashboard{
+        padding:13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+
+<div class="login-screen" id="loginScreen">
+
+    <div class="money-bg one">💵</div>
+    <div class="money-bg two">💰</div>
+    <div class="money-bg three">🪙</div>
+
+    <div class="login-card">
+
+        <div class="bank-logo">🏦</div>
+
+        <h1>MONEY BANK</h1>
+
+        <p>365 Days Money Saving Challenge</p>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter Username"
+            autocomplete="username"
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter Password"
+            autocomplete="current-password"
+        >
+
+        <button class="login-btn" onclick="login()">
+            LOGIN TO YOUR ACCOUNT →
+        </button>
+
+        <div class="error" id="error"></div>
+
+    </div>
+</div>
+
+
+<!-- MAIN DASHBOARD -->
+
+<div class="dashboard" id="dashboard">
+
+    <div class="topbar">
+
+        <div class="logo">🏦 MONEY BANK</div>
+
+        <button class="logout" onclick="logout()">
+            Logout ↗
+        </button>
+
+    </div>
+
+    <div class="welcome">
+
+        <h2>Welcome Back! 💰</h2>
+
+        <p>
+            Account: <b id="accountName"></b>
+        </p>
+
+        <p>
+            Your financial journey starts with one rupee.
+        </p>
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="cards">
+
+        <div class="card">
+            <p>💰 TOTAL SAVED</p>
+            <h2 id="totalSaved">₹0</h2>
+        </div>
+
+        <div class="card">
+            <p>✅ COMPLETED DAYS</p>
+            <h2 id="completedDays">0/365</h2>
+        </div>
+
+        <div class="card">
+            <p>📅 REMAINING DAYS</p>
+            <h2 id="remainingDays">365</h2>
+        </div>
+
+        <div class="card">
+            <p>🎯 TOTAL TARGET</p>
+            <h2>₹66,795</h2>
+        </div>
+
+    </div>
+
+
+    <!-- PROGRESS -->
+
+    <div class="progress-card">
+
+        <b>Saving Progress</b>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <p id="progressText" style="font-size:13px;color:#888">
+            0% Completed
+        </p>
+
+    </div>
+
+
+    <!-- DAYS -->
+
+    <h3 class="section-heading">
+        📅 Your 365 Days Saving Calendar
+    </h3>
+
+    <p class="legend">
+        Tap a box after saving its amount. Red ❌ means completed.
+    </p>
+
+    <div class="days-grid" id="daysGrid"></div>
+
+
+    <!-- HISTORY -->
+
+    <div class="history-box">
+
+        <h3>📜 Account Activity History</h3>
+
+        <div id="historyList"></div>
+
+        <div class="actions">
+
+            <button class="action-btn" onclick="exportHistory()">
+                Download History
+            </button>
+
+            <button class="action-btn reset-btn" onclick="resetAccount()">
+                Reset Account
+            </button>
+
+        </div>
+
+    </div>
+
+<div id="adminPanel" style="display:none; padding:20px;">
+  <h2>👑 ADMIN PANEL</h2>
+
+  <h3>Create New Account</h3>
+
+  <input id="newUsername" placeholder="Username">
+  <input id="newPassword" type="password" placeholder="Password">
+
+  <button onclick="createUser()">CREATE USER</button>
+
+  <p id="adminMessage"></p>
+
+  <h3>All Registered Users</h3>
+  <div id="adminUsers"></div>
+</div>
+
+    <footer>
+        MONEY BANK © 2026<br>
+        Save Today • Secure Your Tomorrow
+    </footer>
+
+</div>
+
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  getDatabase,
+  ref,
+  get,
+  set,
+  update
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDFXZ0t9w13b1gfVOiW1H4HAoI49PqobXr8",
+  authDomain: "money-bank-7229b.firebaseapp.com",
+  databaseURL: "https://money-bank-7229b-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "money-bank-7229b",
+  storageBucket: "money-bank-7229b.firebasestorage.app",
+  messagingSenderId: "726365141724",
+  appId: "1:726365141724:web:5c7777d474db611339d219"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const ADMIN_UID = "dBmYmde2KDS59QMGfQ7snO5kEwe2";
+const ADMIN_EMAIL = "gaganrajeshsharma@gmail.com";
+
+let currentUser = "";
+let currentUid = "";
+let completed = [];
+let history = [];
+let isAdmin = false;
+
+const $ = id => document.getElementById(id);
+
+function emailFromUsername(username) {
+  return username.toLowerCase() + "@moneybank.app";
+}
+
+
+// LOGIN
+
+window.login = async function() {
+
+  const username = $("username").value.trim();
+  const password = $("password").value;
+
+  try {
+
+    $("error").textContent = "Logging in...";
+
+    const email = username.toLowerCase() === "admin"
+      ? ADMIN_EMAIL
+      : emailFromUsername(username);
+
+    const result = await signInWithEmailAndPassword(
+      auth, email, password
+    );
+
+    currentUid = result.user.uid;
+    isAdmin = currentUid === ADMIN_UID;
+
+    if(isAdmin) {
+      currentUser = "admin";
+    } else {
+
+      const snap = await get(
+        ref(db, "accounts/" + currentUid)
+      );
+
+      if(!snap.exists()) {
+        throw new Error("Account not found.");
+      }
+
+      currentUser = snap.val().username;
+    }
+
+    await loadAccount();
+
+    $("loginScreen").style.display = "none";
+    $("dashboard").style.display = "block";
+    $("accountName").textContent = currentUser;
+
+    $("adminPanel").style.display =
+      isAdmin ? "block" : "none";
+
+    $("daysGrid").style.display =
+      isAdmin ? "none" : "grid";
+
+    $("historyList").parentElement.style.display =
+      isAdmin ? "none" : "block";
+
+    document.querySelector(".cards").style.display =
+      isAdmin ? "none" : "grid";
+
+    document.querySelector(".progress-card").style.display =
+      isAdmin ? "none" : "block";
+
+    if(isAdmin) {
+      await showAllUsers();
+    } else {
+      renderAll();
+    }
+
+    $("error").textContent = "";
+
+  } catch(error) {
+
+    $("error").textContent =
+      error.message || "Login failed";
+
+  }
+
+};
+
+
+// LOAD ACCOUNT
+
+async function loadAccount() {
+
+  if(isAdmin) return;
+
+  const snap = await get(
+    ref(db, "accounts/" + currentUid)
+  );
+
+  const data = snap.val() || {};
+
+  completed = data.completed || [];
+  history = data.history || [];
+
+}
+
+
+// SAVE ACCOUNT
+
+async function saveAccount() {
+
+  await update(
+    ref(db, "accounts/" + currentUid),
+    {
+      completed: completed,
+      history: history
+    }
+  );
+
+}
+
+
+// HISTORY
+
+function addHistory(action, amount) {
+
+  history.unshift({
+
+    action: action,
+    amount: amount,
+
+    date: new Date().toLocaleString("en-IN")
+
+  });
+
+}
+
+
+// DAYS
+
+function createDays() {
+
+  const grid = $("daysGrid");
+  grid.innerHTML = "";
+
+  for(let i=1; i<=365; i++) {
+
+    const box = document.createElement("div");
+
+    box.className =
+      "day " + (completed.includes(i) ? "done" : "");
+
+    box.innerHTML = `
+      <small>DAY ${i}</small>
+      <strong>₹${i}</strong>
+      <div class="cross">❌</div>
+    `;
+
+    box.onclick = () => toggleDay(i);
+
+    grid.appendChild(box);
+
+  }
+
+}
+
+
+// MARK DAYS
+
+window.toggleDay = async function(day) {
+
+  if(isAdmin) return;
+
+  if(completed.includes(day)) {
+
+    completed = completed.filter(d => d !== day);
+
+    addHistory("Day " + day + " Unmarked", -day);
+
+  } else {
+
+    completed.push(day);
+
+    addHistory("Day " + day + " Completed", day);
+
+  }
+
+  await saveAccount();
+  renderAll();
+
+};
+
+
+// DASHBOARD
+
+function updateDashboard() {
+
+  const total = completed.reduce((a,b)=>a+b,0);
+
+  $("totalSaved").textContent =
+    "₹" + total.toLocaleString("en-IN");
+
+  $("completedDays").textContent =
+    completed.length + "/365";
+
+  $("remainingDays").textContent =
+    365-completed.length;
+
+  const percent = completed.length/365*100;
+
+  $("progressFill").style.width = percent+"%";
+
+  $("progressText").textContent =
+    percent.toFixed(1)+"% Completed";
+
+}
+
+
+// SHOW HISTORY
+
+function showHistory() {
+
+  const list = $("historyList");
+  list.innerHTML = "";
+
+  if(history.length === 0) {
+
+    list.innerHTML =
+      '<div class="no-history">No activity yet.</div>';
+
+    return;
+
+  }
+
+  history.forEach(item => {
+
+    const row = document.createElement("div");
+
+    row.className = "history-item";
+
+    const left = document.createElement("div");
+
+    const title = document.createElement("b");
+    title.textContent = item.action;
+
+    const date = document.createElement("small");
+    date.textContent = item.date;
+
+    left.append(title,date);
+
+    const amount = document.createElement("div");
+    amount.className = "history-amount";
+
+    amount.textContent =
+      (item.amount >= 0 ? "+" : "") + "₹" + item.amount;
+
+    row.append(left,amount);
+
+    list.appendChild(row);
+
+  });
+
+}
+
+
+function renderAll() {
+
+  createDays();
+  updateDashboard();
+  showHistory();
+
+}
+
+
+// ADMIN: CREATE USER
+
+window.createUser = async function() {
+
+  const username = $("newUsername").value.trim();
+  const password = $("newPassword").value;
+
+  if(!username || password.length < 6) {
+
+    $("adminMessage").textContent =
+      "Enter username and password (minimum 6 characters).";
+
+    return;
+
+  }
+
+  try {
+
+    $("adminMessage").textContent = "Creating account...";
+
+    const secondaryApp = initializeApp(
+      firebaseConfig,
+      "secondary-" + Date.now()
+    );
+
+    const secondaryAuth = getAuth(secondaryApp);
+
+    const result = await createUserWithEmailAndPassword(
+      secondaryAuth,
+      emailFromUsername(username),
+      password
+    );
+
+    await set(
+      ref(db, "accounts/" + result.user.uid),
+      {
+        username: username,
+        completed: [],
+        history: []
+      }
+    );
+
+    await signOut(secondaryAuth);
+
+    $("adminMessage").textContent =
+      "Account created successfully!";
+
+    $("newUsername").value = "";
+    $("newPassword").value = "";
+
+    await showAllUsers();
+
+  } catch(error) {
+
+    $("adminMessage").textContent = error.message;
+
+  }
+
+};
+
+
+// ADMIN: ALL USERS
+
+async function showAllUsers() {
+
+  const box = $("adminUsers");
+
+  box.innerHTML = "Loading users...";
+
+  const snap = await get(ref(db,"accounts"));
+
+  box.innerHTML = "";
+
+  if(!snap.exists()) {
+
+    box.textContent = "No users created yet.";
+    return;
+
+  }
+
+  Object.entries(snap.val()).forEach(([uid,data]) => {
+
+    const days = data.completed || [];
+
+    const total = days.reduce((a,b)=>a+b,0);
+
+    const card = document.createElement("div");
+
+    card.className = "history-item";
+
+    const info = document.createElement("div");
+
+    const name = document.createElement("b");
+    name.textContent = data.username;
+
+    const details = document.createElement("small");
+
+    details.textContent =
+      `${days.length}/365 days | ₹${total} saved | ${365-days.length} remaining`;
+
+    info.append(name,details);
+
+    const historyButton = document.createElement("button");
+
+    historyButton.className = "action-btn";
+    historyButton.textContent = "History";
+
+    historyButton.onclick = () => {
+
+      const entries = data.history || [];
+
+      alert(
+        data.username + "\n\n" +
+        entries.map(x =>
+          x.action + " | " + x.date
+        ).join("\n")
+      );
+
+    };
+
+    card.append(info,historyButton);
+
+    box.appendChild(card);
+
+  });
+
+}
+
+
+// DOWNLOAD HISTORY
+
+window.exportHistory = function() {
+
+  const text = history.map(x =>
+    `${x.action} | ${x.amount} | ${x.date}`
+  ).join("\n");
+
+  const blob = new Blob([text], {
+    type:"text/plain"
+  });
+
+  const a = document.createElement("a");
+
+  a.href = URL.createObjectURL(blob);
+  a.download = currentUser + "_history.txt";
+
+  a.click();
+
+};
+
+
+// RESET
+
+window.resetAccount = async function() {
+
+  if(!confirm("Reset your complete saving history?")) return;
+
+  completed = [];
+  history = [];
+
+  await saveAccount();
+
+  renderAll();
+
+};
+
+
+// LOGOUT
+
+window.logout = async function() {
+
+  await signOut(auth);
+
+  location.reload();
+
+};
+
+</script>
+
+</body>
+</html>
