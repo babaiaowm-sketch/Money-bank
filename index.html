@@ -521,5 +521,118 @@ function exportAll(){
  csvFile("money_bank_all_history.csv",rows);
 }
 </script>
+
+ <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+ margin:0!important;
+ background:#f4f8f5!important;
+ color:#203329!important;
+ font-family:'Inter',sans-serif!important;
+}
+
+.container{max-width:1150px;margin:auto;padding:22px}
+
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+
+.logo{font:800 23px Manrope;color:#159765}
+
+.badge{background:#e4f5eb;color:#08794f;padding:9px 15px;border-radius:30px;font-size:12px;font-weight:700}
+
+h1,h2,h3{font-family:'Manrope',sans-serif;color:#183328}
+
+.hero{text-align:center;margin:40px 0 30px}
+.hero h1{font-size:clamp(30px,6vw,48px)}
+.hero span{color:#159765}
+
+.muted{color:#718078;line-height:1.7}
+
+.card{
+ background:#fff!important;
+ border:1px solid #e5ece7!important;
+ border-radius:18px;
+ padding:22px;
+ margin-bottom:18px;
+ box-shadow:0 5px 22px rgba(20,70,45,.05);
+}
+
+.login{max-width:430px;margin:20px auto;padding:28px}
+
+.tabs{display:flex;gap:8px;margin-bottom:22px;background:#f0f5f1;padding:5px;border-radius:12px}
+
+.tabs button{flex:1;background:transparent;color:#617168}
+.tabs button.active{background:#159765;color:white}
+
+input{
+ width:100%;padding:14px;margin:8px 0 17px;
+ border:1px solid #dce6df;border-radius:11px;
+ background:#fbfdfb;color:#203329;outline:none;
+}
+
+input:focus{border-color:#159765;box-shadow:0 0 0 3px #15976518}
+
+label{font-size:12px;color:#52665b;font-weight:700}
+
+button{border:0;border-radius:10px;padding:12px 16px;background:#159765;color:white;font-weight:700;cursor:pointer}
+
+button:hover{background:#08794f}
+
+.full{width:100%}
+.secondary{background:#e9f6ee;color:#08794f}
+.danger{background:#fff0f0;color:#dc4444}
+
+.hidden{display:none!important}
+.error{color:#d94343;font-size:13px;min-height:18px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+.stat strong{display:block;font:800 25px Manrope;margin-top:10px;color:#159765}
+.stat small{color:#718078;font-weight:600}
+
+.progress{height:12px;background:#edf2ee;border-radius:20px;margin:15px 0;overflow:hidden}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#159765,#55c58e);border-radius:20px}
+
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+
+.day{background:#f5f8f6;color:#30483b;border:1px solid #e3ebe5;padding:10px 3px;border-radius:10px;min-height:60px;font-size:11px}
+.day.done{background:#159765;color:white;border-color:#159765}
+.day small{display:block;margin-top:5px;color:inherit;opacity:.8}
+
+.layout{display:grid;grid-template-columns:1.4fr .8fr;gap:16px}
+
+.history{max-height:400px;overflow:auto}
+
+.history-item,.user-item{
+ background:#f7faf8;border:1px solid #edf1ee;
+ padding:13px;border-radius:11px;margin-bottom:9px;
+ display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;
+}
+
+.green{color:#159765;font-weight:800}
+
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{text-align:left;padding:13px 9px;border-bottom:1px solid #e5ece7}
+th{color:#718078;background:#f8faf8}
+.tablewrap{overflow-x:auto}
+
+@media(max-width:750px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .layout{grid-template-columns:1fr}
+ .container{padding:14px}
+ .calendar{gap:5px}
+ .day{padding:7px 2px;font-size:10px}
+ .card{padding:16px}
+}
+
+@media(max-width:420px){
+ .logo{font-size:19px}
+ .badge{font-size:10px;padding:7px 9px}
+ .stat strong{font-size:21px}
+}
+          </style>
+
 </body>
 </html>
